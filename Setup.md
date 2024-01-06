@@ -41,6 +41,20 @@ Cette page indique les éléments nécessaires au développement de ce dépôt.
 > - développer sous linux et compiler avec `arduino-cli`. Par exemple en utilisant le setup DevContainer ci-dessous. Mais il faudra trouver un moyen de copier le fichier .uf2 sur l'appareil
 > - [précompiler](https://wiki.seeedstudio.com/Software-Static-Library/) les librairies LVGL et TFT_eSPI pour diminuer leur empreinte à la compilation. Cela augmentera la vitesse de compilation mais nécéssitera d'executer la manipulation à change mmise à jour.
 
+## Configuration de SquareLine Studio
+
+- Lancer SquareLine Studio
+- (Optionnel) Cliquer sur `Continue with trial`
+- Clicuer sur `Import project`
+- Sélectionner `<dépôt>\design\xxx.spj`
+- CLiquer sur le visuel qui a été ajouté dans l'onglet `Open`
+- Vérifier et corriger si nécessaire :
+  - `File > Project settings > Project Export Root` doit correspondre à `<dépôt>\src\`
+  - `File > Project settings > UI File Export Path` doit correspondre à `<dépôt>\src\libraries\ui\src`
+
+> [!CAUTION]
+> Contrairement à Arduino IDE, SquareLine Studio doit être redémarré et recharger le projet lorsque des modifications sont faites à l'extérieur de SquareLine Studio, par ex : changement de branche git, suppression/ajout de fichiers utilisés dans le logiciel, ...
+
 # DevContainer
 
 ## pre-requis
