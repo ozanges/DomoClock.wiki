@@ -3,12 +3,43 @@ Cette page indique les éléments nécessaires au développement de ce dépôt.
 # Windows
 
 ## pre-requis
+- Avoir un appareil [Waveshare RP2040 Touch LCD 1.28](https://www.waveshare.com/wiki/RP2040-Touch-LCD-1.28)
 - Installer [Arduino IDE 2.2.1](https://support.arduino.cc/hc/en-us/articles/360019833020-Download-and-install-Arduino-IDE) ou supérieur
-- Installer [SquareLine Studio 1.3.4](https://squareline.io/downloads)
+- Installer [SquareLine Studio 1.3.4](https://squareline.io/downloads) ou supérieur
+- Installer [git 2.43.0](https://www.git-scm.com/downloads) ou supérieur
+- Cloner le dépôt `git clone https://github.com/ozanges/DomoClock.git` dans le répertoire votre choix
 
 > [!NOTE]
 > SquareLine Studio est en utilisation gratuite pour 30 jours. [Certaines fonctionnalités](https://squareline.io/pricing/licenses) sont ensuite restreintes.
 
+> [!NOTE]
+> Préférer cloner le dépôt dans un répertoire à faible profondeur, ex : `d:\dev\<dépôt>`.
+>
+> Dans la suite de ce wiki le chemin du dépôt en local que vous aurez choisi sera noté `<dépôt>\`.
+
+## Configuration Arduinbo IDE
+
+- Lancer Arduino IDE
+- Ouvrir `<dépôt>\src\ui\ui.ino`
+- Cliquer sur le menu `File > Preferences...`
+- Remplacer la valeur présente dans `Sketchbook location` par `<dépôt>\src`
+- Saisir (ou ajouter) la chaine `https://dl.espressif.com/dl/package_esp32_index.json,https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json` dans le champ `Additionnal boards manager URLs`
+- Cliquer sur me menu `Tools > Board > Raspberry Pi Pico/RP2040 > Waveshare RP2040 LCD 1.28`
+- Brancher en USB le `Waveshare RP2040 Touch LCD 1.28`
+- Sélectionner le port correspondant avec le menu `Tools > Port > COM<XX>`
+- Tester en cliquant sur le bouton `Upload`
+
+> [!IMPORTANT]
+> Pensez bien à remplacer la valeur du champ `Sketchbook location` !
+>
+> Si vous revenez à un développement différent sous Arduino IDE, il faudra pensez à remettre à la valeur d'origine et vice-versa.
+
+> [!CAUTION]
+> Sous Windows, en développant avec LVGL et TFT_eSPI il peut très vite arriver l'erreur de compilation suivante : `collect2.exe: fatal error: CreateProcess: No such file or directory`. Cela vient de la ligne de commande juste au dessus `[...]/bin/arm-none-eabi-g++" "-LC:[...]` [dépassant les 32k](https://community.nxp.com/t5/MCUXpresso-IDE/Problem-during-linker-phase-quot-collect2-exe-fatal-error/td-p/1586523) caractères. C'est une limitation liée à collect32.exe sous Windows.
+>
+> Deux solutions de contournement : 
+> - développer sous linux et compiler avec `arduino-cli`. Par exemple en utilisant le setup DevContainer ci-dessous. Mais il faudra trouver un moyen de copier le fichier .uf2 sur l'appareil
+> - [précompiler](https://wiki.seeedstudio.com/Software-Static-Library/) les librairies LVGL et TFT_eSPI pour diminuer leur empreinte à la compilation. Cela augmentera la vitesse de compilation mais nécéssitera d'executer la manipulation à change mmise à jour.
 
 # DevContainer
 
