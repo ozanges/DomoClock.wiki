@@ -39,7 +39,7 @@ Cette page indique les éléments nécessaires au développement de ce dépôt.
 >
 > Deux solutions de contournement : 
 > - développer sous linux et compiler avec `arduino-cli`. Par exemple en utilisant le setup DevContainer ci-dessous. Mais il faudra trouver un moyen de copier le fichier .uf2 sur l'appareil
-> - [précompiler](https://wiki.seeedstudio.com/Software-Static-Library/) les librairies LVGL et TFT_eSPI pour diminuer leur empreinte à la compilation. Cela augmentera la vitesse de compilation mais nécéssitera d'executer la manipulation à change mmise à jour.
+> - [précompiler](https://wiki.seeedstudio.com/Software-Static-Library/) les librairies LVGL et TFT_eSPI pour diminuer leur empreinte à la compilation. Cela augmentera la vitesse de compilation mais nécéssitera d'executer la manipulation à change mmise à jour, cf [troubleshoot](./Troubleshoot.md#précompilation-des-librairies).
 
 ## Configuration de SquareLine Studio
 
