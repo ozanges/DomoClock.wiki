@@ -18,12 +18,12 @@ Dans Arduino IDE
 - Compiler le sketch avec l'erreur ou créer un sketch vide avec l'include `#include <lvgl.h>` (pensez à bien référencer le bon répertoire de librairie dans `File > Preferences... > Sketchbook location`, cf. [Setup](./Setup.md))
 - Rechercher dans les logs de compilation Arduino IDE le terme `-mcpu` et noter la valeur correspondante, ici `cortex-m0plus`
   - Ouvrir le répertoire `<dépôt>\src\libraries\lvgl\src`
-    - créer le répertoire `cortex-m0plus`
+    - créer le répertoire `cortex-m0plus` pour avoir `<dépôt>\src\libraries\lvgl\src\cortex-m0plus`
 - Rechercher dans les logs de compilation Arduino IDE le terme `.ino.elf`
   - Ouvrir le répertoire temporaire correspondant au fichier, par exe `C:\Users\diony\AppData\Local\Temp\arduino\sketches\A328A3646BE0C19665C06187D4C497C8/`
     - Naviguer vers `<temp folder>\libraries\lvgl`
-    - Copier le fichier `<temp folder>\libraries\lvgl\lvgl.a` vers `<dépôt>\src\libraries\lvgl\src`
-    - Dans `<dépôt>\src\libraries\lvgl\src`, renomer le fichier `lvgl.a` par `liblvgl.a`
+    - Copier le fichier `<temp folder>\libraries\lvgl\lvgl.a` vers `<dépôt>\src\libraries\lvgl\src\cortex-m0plus`
+    - Dans `<dépôt>\src\libraries\lvgl\src\cortex-m0plus`, renomer le fichier `lvgl.a` par `liblvgl.a`
 - Ouvrir le fichier `<dépôt>\src\libraries\lvgl\library.properties`
   - Supprimer `dot_a_linkage=true`
   - Ajouter `precompiled=true` et `ldflags=-llvgl`
