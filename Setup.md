@@ -58,3 +58,21 @@ Cette page indique les éléments nécessaires au développement de ce dépôt.
 # DevContainer
 
 ## pre-requis
+
+ - Git [2.43.0+](https://www.git-scm.com/downloads)
+ - Visual Studio Code [1.85.1+](https://code.visualstudio.com/download)
+ - Visual Studio Code extensions : 
+   - Remote-SSH [0.107.1+](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh) et/ou WSL [0.81.8](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl)
+   - Dev Container [0.329.0+](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+   - Optionnels :
+     - GitLens - Git supercharged [2024.1.604](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
+     - GitHub Actions [0.26.2](https://marketplace.visualstudio.com/items?itemName=GitHub.vscode-github-actions)
+     - Material Icon Theme [4.33.0](https://marketplace.visualstudio.com/items?itemName=PKief.material-icon-theme)
+
+## Execution
+
+ - Ouvrir Visual Studio Code
+ - Si `docker` et sur une machine distante, s'y connecter avec l'extension correspondante (Remote-SSH ou WSL)
+ - Fenêtre `Terminal` : cloner le dépôt `git clone https://github.com/ozanges/DomoClock.git`
+ - `Ctrl + Shift + P > Dev Containers: Rebuild and Reopen in Container`
+ - penser à configurer 
